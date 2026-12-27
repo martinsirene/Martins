@@ -997,3 +997,14 @@ a{ color: inherit; text-decoration: none; }
   .footer-sections{ gap: 28px; }
   .footer-legal{ flex-direction: column; align-items: flex-start; }
 }
+/* Fallback for older tablets without aspect-ratio support */
+.embed-wrap--vertical,
+.embed-wrap--horizontal{
+  aspect-ratio: auto;
+}
+.embed-wrap::before{
+  content: "";
+  display: block;
+}
+.embed-wrap--horizontal::before{ padding-top: 56.25%; }
+.embed-wrap--vertical::before{ padding-top: 177.78%; }
